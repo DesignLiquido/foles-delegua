@@ -1,0 +1,23 @@
+{
+  "nome": "foles",
+  "descricao": "Tradutor de FolEs para CSS e CSS para FolEs, escrito em Delégua.",
+  "versao": "0.1.0",
+  "realizacoes": ["node", "llvm", "cgd"],
+  "pontoDeEntrada": "fontes/foles.delegua",
+  "simbolos": [
+    {
+      "tipo": "funcao",
+      "nome": "converter_texto_para_css",
+      "tipoRetorno": "texto",
+      "argumentos": [{ "nome": "codigo_foles", "tipo": "texto" }],
+      "documentacao": "Converte texto FolEs em CSS."
+    },
+    {
+      "tipo": "funcao",
+      "nome": "converter_texto_para_foles",
+      "tipoRetorno": "texto",
+      "argumentos": [{ "nome": "codigo_css", "tipo": "texto" }],
+      "documentacao": "Converte CSS em texto FolEs."
+    }
+  ]
+}

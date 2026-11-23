@@ -1,0 +1,46 @@
+importar tudo como mapas de "../mapas.delegua"
+
+funcao traduzir_tokens(texto, sentido, propriedade) {
+    var saida = ""
+    var token = ""
+    para cada caractere em texto {
+        se (caractere == " " ou caractere == "\n" ou caractere == "\r" ou caractere == "\t" ou caractere == "," ou caractere == ":" ou caractere == "(" ou caractere == ")") {
+            var traducao = token
+            se (sentido == "css") { traducao = mapas.valor_para_css(propriedade, token) }
+            senao se (sentido == "foles") { traducao = mapas.valor_para_foles(propriedade, token) }
+            senao se (sentido == "seletor-css") { traducao = mapas.seletor_para_css(token) }
+            senao se (sentido == "seletor-foles") { traducao = mapas.seletor_para_foles(token) }
+            saida = saida + traducao
+            token = ""
+            saida = saida + caractere
+        }
+        senao { token = token + caractere }
+    }
+    se (token != "") {
+        var traducao_final = token
+        se (sentido == "css") { traducao_final = mapas.valor_para_css(propriedade, token) }
+        senao se (sentido == "foles") { traducao_final = mapas.valor_para_foles(propriedade, token) }
+        senao se (sentido == "seletor-css") { traducao_final = mapas.seletor_para_css(token) }
+        senao se (sentido == "seletor-foles") { traducao_final = mapas.seletor_para_foles(token) }
+        saida = saida + traducao_final
+    }
+    retorna saida
+}
+
+funcao traduzir_declaracoes(corpo, sentido) {
+    var saida = ""
+    para cada declaracao em corpo.dividir(";") {
+        var separador = declaracao.encontrar(":")
+        se (separador < 0) { continua }
+        var propriedade = declaracao.subtexto(0, separador).aparar()
+        var valor = declaracao.subtexto(separador + 1, declaracao.tamanho()).aparar()
+        se (propriedade == "") { continua }
+        var propriedade_css = propriedade
+        se (sentido == "css") { propriedade_css = mapas.propriedade_para_css(propriedade) }
+        senao { propriedade = mapas.propriedade_para_foles(propriedade) }
+        se (sentido == "css") { valor = traduzir_tokens(valor, "css", propriedade_css) }
+        senao { valor = traduzir_tokens(valor, "foles", propriedade_css) }
+        saida = saida + "    " + propriedade + ": " + valor + ";\n"
+    }
+    retorna saida
+}

@@ -1,0 +1,59 @@
+importar tudo como dados de "./dados_modificadores.delegua"
+
+var seletores_css = {
+    "lmht": "html", "paragrafo": "p", "parágrafo": "p", "divisao": "div", "divisão": "div",
+    "envelope-texto": "span", "titulo1": "h1", "título1": "h1", "titulo2": "h2", "título2": "h2",
+    "titulo3": "h3", "título3": "h3", "titulo4": "h4", "título4": "h4", "titulo5": "h5", "título5": "h5",
+    "titulo6": "h6", "título6": "h6", "ligacao": "a", "ligação": "a", "lista-simples": "ul",
+    "lista-numerada": "ol", "item-lista": "li", "imagem": "img", "botao": "button", "botão": "button",
+    "corpo": "body", "cabeca": "head", "cabeça": "head", "principal": "main", "artigo": "article",
+    "secao": "section", "seção": "section", "navegacao": "nav", "navegação": "nav", "cabecalho": "header",
+    "cabeçalho": "header", "rodape": "footer", "rodapé": "footer", "tabela": "table", "linha": "tr",
+    "celula": "td", "célula": "td", "formulario": "form", "formulário": "form", "campo": "input",
+    "etiqueta": "label", "video": "video", "vídeo": "video", "audio": "audio", "áudio": "audio",
+    "paragrafo-citacao": "blockquote", "parágrafo-citação": "blockquote", "estilo": "style", "script": "script"
+}
+
+var seletores_foles = {
+    "html": "lmht", "p": "paragrafo", "div": "divisao", "span": "envelope-texto", "h1": "titulo1",
+    "h2": "titulo2", "h3": "titulo3", "h4": "titulo4", "h5": "titulo5", "h6": "titulo6", "a": "ligacao",
+    "ul": "lista-simples", "ol": "lista-numerada", "li": "item-lista", "img": "imagem", "button": "botao",
+    "body": "corpo", "head": "cabeca", "main": "principal", "article": "artigo", "section": "secao",
+    "nav": "navegacao", "header": "cabecalho", "footer": "rodape", "table": "tabela", "tr": "linha",
+    "td": "celula", "form": "formulario", "input": "campo", "label": "etiqueta", "video": "video",
+    "audio": "audio", "blockquote": "paragrafo-citacao", "style": "estilo", "script": "script"
+}
+
+funcao seletor_para_css(nome) {
+    se (seletores_css.contém(nome)) { retorna seletores_css[nome] }
+    retorna nome
+}
+
+funcao seletor_para_foles(nome) {
+    se (seletores_foles.contém(nome)) { retorna seletores_foles[nome] }
+    retorna nome
+}
+
+funcao propriedade_para_css(nome) {
+    retorna dados.nome_modificador_para_css(nome)
+}
+
+funcao propriedade_para_foles(nome) {
+    retorna dados.nome_modificador_para_foles(nome)
+}
+
+funcao valor_para_css(propriedade, valor) {
+    retorna dados.traduzir_valor_css(propriedade, valor)
+}
+
+funcao valor_para_foles(propriedade, valor) {
+    retorna dados.traduzir_valor_foles(propriedade, valor)
+}
+
+funcao quantidade_modificadores_foles() {
+    retorna dados.quantidade_modificadores_foles()
+}
+
+funcao quantidade_nomes_modificadores_foles() {
+    retorna dados.quantidade_nomes_modificadores_foles()
+}

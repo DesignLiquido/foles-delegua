@@ -1,0 +1,14 @@
+importar tudo como lexador de "../lexador.delegua"
+importar tudo como texto de "./texto.delegua"
+
+funcao converter_texto_para_foles(codigo_css) {
+    var foles = ""
+    var blocos = lexador.mapear_regras(codigo_css)
+    para cada bloco em blocos {
+        var seletor = texto.traduzir_tokens(bloco.seletor, "seletor-foles")
+        foles = foles + seletor + " {\n"
+        foles = foles + texto.traduzir_declaracoes(bloco.corpo, "foles")
+        foles = foles + "}\n"
+    }
+    retorna foles.apararFim()
+}

@@ -1,0 +1,14 @@
+// Divide o código em regras de estilo e separa seletor e corpo.
+// A iteração sobre o vetor evita depender de índices mutáveis do chamador.
+funcao mapear_regras(codigo) {
+    var regras = []
+    para cada fragmento em codigo.dividir("}") {
+        var abertura = fragmento.encontrar("{")
+        se (abertura < 0) { continua }
+        var seletor = fragmento.subtexto(0, abertura).aparar()
+        var corpo = fragmento.subtexto(abertura + 1, fragmento.tamanho())
+        se (seletor == "") { continua }
+        regras.adicionar({ "seletor": seletor, "corpo": corpo })
+    }
+    retorna regras
+}

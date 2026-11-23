@@ -1,0 +1,37 @@
+importar { grupo, teste, afirmar } de "testes"
+
+var foles = importar("../fontes/foles.delegua")
+
+grupo("FolEs para CSS", funcao() {
+    teste("traduz propriedades, seletores e valores", funcao() {
+        var entrada = "lmht { tamanho-fonte: 12px; cor-fundo: vermelho; }"
+        var esperado = "html {\n    font-size: 12px;\n    background-color: red;\n}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+    })
+
+    teste("converte todas as regras do arquivo", funcao() {
+        var entrada = "paragrafo { margem: 0; } botao { exibicao: bloco; }"
+        var esperado = "p {\n    margin: 0;\n}\nbutton {\n    display: block;\n}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+    })
+
+    teste("preserva propriedades e valores desconhecidos", funcao() {
+        var entrada = ".cartao { propriedade-personalizada: valor-personalizado; }"
+        var esperado = ".cartao {\n    propriedade-personalizada: valor-personalizado;\n}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+    })
+})
+
+grupo("CSS para FolEs", funcao() {
+    teste("traduz propriedades, seletores e valores", funcao() {
+        var entrada = "html {\n    font-size: 12px;\n    background-color: red;\n}"
+        var esperado = "lmht {\n    tamanho-fonte: 12px;\n    cor-fundo: vermelho;\n}"
+        afirmar.igual(esperado, foles.converter_texto_para_foles(entrada))
+    })
+
+    teste("preserva propriedades CSS sem tradução conhecida", funcao() {
+        var entrada = ".cartao {\n    --cor-destaque: #123456;\n}"
+        var esperado = ".cartao {\n    --cor-destaque: #123456;\n}"
+        afirmar.igual(esperado, foles.converter_texto_para_foles(entrada))
+    })
+})

@@ -1,0 +1,8 @@
+importar tudo como foles de "../fontes/foles.delegua"
+
+var codigo_foles = "lmht { tamanho-fonte: 12px; cor-fundo: vermelho; } paragrafo { margem: 0; alinhamento-texto: centro; }"
+var codigo_css = foles.converter_texto_para_css(codigo_foles)
+escreva(codigo_css)
+
+var codigo_foles_novamente = foles.converter_texto_para_foles(codigo_css)
+escreva(codigo_foles_novamente)
