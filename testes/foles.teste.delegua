@@ -26,28 +26,8 @@ grupo("FolEs para CSS", funcao() {
     })
 
     teste("traduz a folha de estilo de `liquido novo`", funcao() {
-        var entrada = "corpo {
-    cor-fundo: #f4f6f8;
-    cor: #22303c;
-    margem: 48px;
-    tamanho-fonte: 18px;
-    altura-linha: 1.6;
-}
-
-titulo1 {
-    cor: #0e3a5f;
-}
-"
-        var esperado = "body {
-    background-color: #f4f6f8;
-    color: #22303c;
-    margin: 48px;
-    font-size: 18px;
-    line-height: 1.6;
-}
-h1 {
-    color: #0e3a5f;
-}"
+        var entrada = "corpo {\n    cor-fundo: #f4f6f8;\n    cor: #22303c;\n    margem: 48px;\n    tamanho-fonte: 18px;\n    altura-linha: 1.6;\n}\n\ntitulo1 {\n    cor: #0e3a5f;\n}\n"
+        var esperado = "body {\n    background-color: #f4f6f8;\n    color: #22303c;\n    margin: 48px;\n    font-size: 18px;\n    line-height: 1.6;\n}\nh1 {\n    color: #0e3a5f;\n}"
         afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
     })
 
