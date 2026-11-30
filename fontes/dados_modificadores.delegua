@@ -3930,3 +3930,5 @@ funcao traduzir_valor_foles(propriedade, valor) {
 }
 funcao quantidade_modificadores_foles() { retorna nomes_propriedades_foles.chaves().tamanho() }
 funcao quantidade_nomes_modificadores_foles() { retorna nomes_propriedades_css.chaves().tamanho() }
+funcao todos_nomes_modificadores_foles() { retorna nomes_propriedades_css.chaves() }
+funcao todos_nomes_modificadores_css() { retorna nomes_propriedades_foles.chaves() }

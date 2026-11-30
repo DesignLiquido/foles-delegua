@@ -1,6 +1,10 @@
 importar tudo como mapas de "../mapas.delegua"
 
 funcao traduzir_tokens(texto, sentido, propriedade) {
+    se (sentido == "foles") {
+        var traducao_completa = mapas.valor_para_foles(propriedade, texto)
+        se (traducao_completa != texto) { retorna traducao_completa }
+    }
     var saida = ""
     var token = ""
     para cada caractere em texto {
@@ -36,7 +40,10 @@ funcao traduzir_declaracoes(corpo, sentido) {
         var valor = declaracao.subtexto(separador + 1, declaracao.tamanho()).aparar()
         se (propriedade == "") { continua }
         var propriedade_css = propriedade
-        se (sentido == "css") { propriedade_css = mapas.propriedade_para_css(propriedade) }
+        se (sentido == "css") {
+            propriedade_css = mapas.propriedade_para_css(propriedade)
+            propriedade = propriedade_css
+        }
         senao { propriedade = mapas.propriedade_para_foles(propriedade) }
         se (sentido == "css") { valor = traduzir_tokens(valor, "css", propriedade_css) }
         senao { valor = traduzir_tokens(valor, "foles", propriedade_css) }

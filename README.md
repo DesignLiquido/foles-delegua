@@ -18,14 +18,18 @@ var css = converter_texto_para_css("lmht { tamanho-fonte: 12px; }")
 escreva(css)
 ```
 
-O núcleo atual traduz regras planas, propriedades e valores comuns. Ele mantém seletores desconhecidos e valores CSS não mapeados como foram escritos. A implementação original inclui recursos adicionais, como importações, variáveis, aninhamento, métodos de cor, mapas de fonte e uma gramática completa; esses recursos ainda não foram portados.
+O inventário de modificadores cobre os 364 nomes CSS da implementação original e suas 501 grafias FolEs. Também inclui as 207 traduções gerais de valores e os 1.466 valores aceitos específicos por modificador. Seletores e valores não mapeados são preservados.
+
+A sintaxe atualmente traduz regras planas. Recursos de linguagem como importações, variáveis, aninhamento, métodos de cor, mapas de fonte, mapas de origem e a gramática completa ainda precisam ser portados.
 
 ## Organização do código
 
 - `fontes/lexador.delegua`: separa regras de estilo em seletor e corpo.
 - `fontes/mapas.delegua`: vocabulários de propriedades, seletores e valores nos dois sentidos.
+- `fontes/dados_modificadores.delegua`: inventário das propriedades CSS/FolEs e valores aceitos.
 - `fontes/tradutores/`: formata a tradução e converte declarações.
 - `fontes/foles.delegua`: API pública declarada no manifesto Pacoteca.
+- `testes/`: inventários de referência independentes e testes de tradução para cada modificador e valor aceito.
 
 O tradutor é independente do sistema operacional e recebe texto. Aplicações Node podem cuidar da leitura e da gravação dos arquivos na camada de execução, usando a biblioteca `arquivos`; a mesma lógica de conversão também pode ser usada em outras realizações sem embutir APIs de sistema de arquivos no pacote.
 

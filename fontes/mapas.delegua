@@ -57,3 +57,11 @@ funcao quantidade_modificadores_foles() {
 funcao quantidade_nomes_modificadores_foles() {
     retorna dados.quantidade_nomes_modificadores_foles()
 }
+
+funcao todos_nomes_modificadores_foles() {
+    retorna dados.todos_nomes_modificadores_foles()
+}
+
+funcao todos_nomes_modificadores_css() {
+    retorna dados.todos_nomes_modificadores_css()
+}

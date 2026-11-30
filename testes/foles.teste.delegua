@@ -1,6 +1,10 @@
 importar { grupo, teste, afirmar } de "testes"
 
 var foles = importar("../fontes/foles.delegua")
+var mapas = importar("../fontes/mapas.delegua")
+var inventario = importar("./inventario_modificadores.delegua")
+var inventario_valores = importar("./inventario_valores.delegua")
+var inventario_valores_gerais = importar("./inventario_valores_gerais.delegua")
 
 grupo("FolEs para CSS", funcao() {
     teste("traduz propriedades, seletores e valores", funcao() {
@@ -10,7 +14,7 @@ grupo("FolEs para CSS", funcao() {
     })
 
     teste("converte todas as regras do arquivo", funcao() {
-        var entrada = "paragrafo { margem: 0; } botao { exibicao: bloco; }"
+        var entrada = "paragrafo { margem: 0; } botao { exibicao: em-bloco; }"
         var esperado = "p {\n    margin: 0;\n}\nbutton {\n    display: block;\n}"
         afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
     })
@@ -18,6 +22,108 @@ grupo("FolEs para CSS", funcao() {
     teste("preserva propriedades e valores desconhecidos", funcao() {
         var entrada = ".cartao { propriedade-personalizada: valor-personalizado; }"
         var esperado = ".cartao {\n    propriedade-personalizada: valor-personalizado;\n}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+    })
+
+    teste("traduz a folha de estilo de `liquido novo`", funcao() {
+        var entrada = "corpo {
+    cor-fundo: #f4f6f8;
+    cor: #22303c;
+    margem: 48px;
+    tamanho-fonte: 18px;
+    altura-linha: 1.6;
+}
+
+titulo1 {
+    cor: #0e3a5f;
+}
+"
+        var esperado = "body {
+    background-color: #f4f6f8;
+    color: #22303c;
+    margin: 48px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+h1 {
+    color: #0e3a5f;
+}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+    })
+
+    teste("traduz todos os 501 nomes FolEs dos 364 modificadores", funcao() {
+        var nomes = inventario.nomes_foles()
+        afirmar.igual(501, nomes.tamanho())
+        afirmar.igual(364, mapas.quantidade_modificadores_foles())
+
+        var entrada = ".inventario {"
+        var esperado = ".inventario {\n"
+        para cada nome em nomes {
+            var propriedade_css = inventario.css_esperado_para_nome_foles(nome)
+            entrada = entrada + nome + ": inicial;"
+            esperado = esperado + "    " + propriedade_css + ": initial;\n"
+        }
+        entrada = entrada + "}"
+        esperado = esperado + "}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+    })
+
+    teste("traduz todos os 364 modificadores CSS de volta", funcao() {
+        var nomes = inventario.nomes_css()
+        afirmar.igual(364, nomes.tamanho())
+
+        var entrada = ".inventario {"
+        var esperado = ".inventario {\n"
+        para cada nome em nomes {
+            var nome_foles = inventario.foles_esperado_para_nome_css(nome)
+            entrada = entrada + nome + ": initial;"
+            esperado = esperado + "    " + nome_foles + ": inicial;\n"
+        }
+        entrada = entrada + "}"
+        esperado = esperado + "}"
+        afirmar.igual(esperado, foles.converter_texto_para_foles(entrada))
+    })
+
+    teste("traduz valores específicos de um modificador", funcao() {
+        var entrada = "paragrafo { alinhar-texto: justificar; }"
+        var esperado = "p {\n    text-align: justify;\n}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+        afirmar.igual("paragrafo {\n    alinhar-texto: justificar;\n}", foles.converter_texto_para_foles(esperado))
+    })
+
+    teste("traduz nomes de cores completos", funcao() {
+        afirmar.igual("div {\n    color: darkslateblue;\n}", foles.converter_texto_para_css("divisao { cor: azul-ardosia-escuro; }"))
+    })
+
+    teste("traduz todos os valores aceitos por modificador", funcao() {
+        var chaves = inventario_valores.chaves_valores_css_esperados()
+        afirmar.igual(1466, chaves.tamanho())
+        var entrada = ".valores {"
+        var esperado = ".valores {\n"
+        para cada chave em chaves {
+            var partes = chave.dividir("|")
+            var propriedade_css = partes[0]
+            var valor_foles = partes[1]
+            var nome_foles = inventario.foles_esperado_para_nome_css(propriedade_css)
+            entrada = entrada + nome_foles + ": " + valor_foles + ";"
+            esperado = esperado + "    " + propriedade_css + ": " + inventario_valores.css_esperado_para_valor(chave) + ";\n"
+        }
+        entrada = entrada + "}"
+        esperado = esperado + "}"
+        afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
+    })
+
+    teste("traduz o vocabulário geral completo de valores", funcao() {
+        var nomes = inventario_valores_gerais.chaves_gerais_foles_esperadas()
+        afirmar.igual(207, nomes.tamanho())
+        var entrada = ".valores {"
+        var esperado = ".valores {\n"
+        para cada nome em nomes {
+            entrada = entrada + "cor: " + nome + ";"
+            esperado = esperado + "    color: " + inventario_valores_gerais.css_geral_esperado(nome) + ";\n"
+        }
+        entrada = entrada + "}"
+        esperado = esperado + "}"
         afirmar.igual(esperado, foles.converter_texto_para_css(entrada))
     })
 })
@@ -34,4 +140,32 @@ grupo("CSS para FolEs", funcao() {
         var esperado = ".cartao {\n    --cor-destaque: #123456;\n}"
         afirmar.igual(esperado, foles.converter_texto_para_foles(entrada))
     })
+
+    teste("converte os valores aceitos específicos de volta", funcao() {
+        var chaves = inventario_valores.chaves_valores_foles_esperados()
+        afirmar.igual(1185, chaves.tamanho())
+        para cada chave em chaves {
+            var partes = chave.dividir("|")
+            var propriedade_css = partes[0]
+            var valor_css = partes[1]
+            var entrada = ".valor { " + propriedade_css + ": " + valor_css + "; }"
+            var esperado = ".valor {\n    " + inventario.foles_esperado_para_nome_css(propriedade_css) + ": " + inventario_valores.foles_esperado_para_valor(chave) + ";\n}"
+            afirmar.igual(esperado, foles.converter_texto_para_foles(entrada))
+        }
+    })
+
+    teste("converte o vocabulário geral de valores de volta", funcao() {
+        var nomes = inventario_valores_gerais.chaves_gerais_css_esperadas()
+        afirmar.igual(173, nomes.tamanho())
+        var entrada = ".valores {"
+        var esperado = ".valores {\n"
+        para cada nome em nomes {
+            entrada = entrada + "color: " + nome + ";"
+            esperado = esperado + "    cor: " + inventario_valores_gerais.foles_geral_esperado(nome) + ";\n"
+        }
+        entrada = entrada + "}"
+        esperado = esperado + "}"
+        afirmar.igual(esperado, foles.converter_texto_para_foles(entrada))
+    })
 })
+
