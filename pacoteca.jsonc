@@ -1,7 +1,7 @@
 {
   "nome": "foles",
   "descricao": "Tradutor de FolEs para CSS e CSS para FolEs, escrito em Delégua.",
-  "versao": "0.1.0",
+  "versao": "0.1.1",
   "realizacoes": ["node", "llvm", "cgd"],
   "pontoDeEntrada": "fontes/foles.delegua",
   "simbolos": [
